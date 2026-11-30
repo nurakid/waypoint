@@ -461,6 +461,20 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
             loadedStyleFile=requestedFile;styleReady=requestedEpoch
         }
     }
+        // Show or hide every map name and the borders. Layers a world lacks are skipped.
+    LaunchedEffect(active,styleReady,state.hideNames,state.hideBorders) {
+        if(!active || styleReady==0)return@LaunchedEffect
+        val style=map?.style ?: return@LaunchedEffect
+        val nameLayers=listOf("waypoint-city-labels","waypoint-region-labels","waypoint-water-labels",
+            "waypoint-road-labels","waypoint-river-labels","waypoint-aerodrome-labels")
+        val poiLayers=listOf("waypoint-other-places","waypoint-discovery-places","waypoint-utility-places",
+            "waypoint-community-places","waypoint-support-places","waypoint-social-places",
+            "waypoint-essential-places","nearby-place-marker")
+        val borderLayers=listOf("waypoint-boundaries","waypoint-country-boundaries")
+        for(id in nameLayers) style.getLayer(id)?.setProperties(visibility(if(state.hideNames)Property.NONE else Property.VISIBLE))
+        for(id in poiLayers) style.getLayer(id)?.setProperties(textOpacity(if(state.hideNames)0f else 1f))
+        for(id in borderLayers) style.getLayer(id)?.setProperties(visibility(if(state.hideBorders)Property.NONE else Property.VISIBLE))
+    }
     LaunchedEffect(active,styleReady,state.mode,state.navigating,state.offRoute,state.routing,mapNight) {
         if(!active || styleReady==0)return@LaunchedEffect
         val style=map?.style ?: return@LaunchedEffect
