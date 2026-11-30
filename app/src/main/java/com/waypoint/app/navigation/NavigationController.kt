@@ -92,6 +92,8 @@ data class NavState(
     /** Heading-up is the default; true keeps the map aligned to north. */
     val keepMapNorthUp: Boolean = false,
     val tilted: Boolean = true,
+        val hideNames: Boolean = false,
+    val hideBorders: Boolean = false,
     /** Settings switch for the posted-limit sign and over-speed alert (car mode only). */
     val speedWarning: Boolean = true,
     /** Posted limit for the road the car is on, in km/h; null when unknown or not guiding by car. */
@@ -153,6 +155,8 @@ class NavigationController(private val app: Application, private val repository:
         hudSide = hudSideFromPreference(prefs.getString("hudSide",null)),
         saved = readPlaces("saved"), recent = readPlaces("recent"),
         tilted = prefs.getBoolean("tilted",initialWorld.mapArt().tilt>0.0),
+                hideNames = prefs.getBoolean("hideNames",false),
+        hideBorders = prefs.getBoolean("hideBorders",false),
         keepMapNorthUp = prefs.getBoolean("keepMapNorthUp",false),
         speedWarning = prefs.getBoolean("speedWarning",true),
         cursorModel = initialCursorModel,
@@ -886,6 +890,8 @@ class NavigationController(private val app: Application, private val repository:
         if (side == null) edit.remove("hudSide") else edit.putString("hudSide", side.name)
         edit.apply()
     }
+        fun toggleHideNames() { _state.update{it.copy(hideNames=!it.hideNames)};prefs.edit().putBoolean("hideNames",_state.value.hideNames).apply() }
+    fun toggleHideBorders() { _state.update{it.copy(hideBorders=!it.hideBorders)};prefs.edit().putBoolean("hideBorders",_state.value.hideBorders).apply() }
     // Pitch only: bumping cameraRequest here re-targets the camera at the user or destination.
     fun toggleTilt() { _state.update{it.withTiltToggled()};prefs.edit().putBoolean("tilted",_state.value.tilted).apply() }
 
