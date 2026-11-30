@@ -273,4 +273,4 @@ Report security concerns through [SECURITY.md](SECURITY.md).
   <img src="docs/images/waypoint-icon.png" width="64" alt="Waypoint launcher icon" />
   <p><strong>Every world included. Every journey your own.</strong></p>
   <p><a href="https://github.com/the-geeky-couldron/waypoint/releases/latest">Get Waypoint on GitHub →</a></p>
-</div>
+</div> 
